@@ -51,7 +51,7 @@ a.chip:hover{color:var(--ink)}
 .mg a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .mg a[aria-current=page]{color:var(--mute)}
 .menu .ft2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px var(--pad) max(20px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-@media(min-width:641px){.menu .hd .lang{display:none}}
+@media(max-width:640px){.menu .hd>.lang{display:flex}.menu .hd{gap:8px 14px}}@media(max-width:400px){.menu .hd{gap:8px}.menu .hd .lang button{padding:0 6px}.menu .hd .mbtn{gap:6px}}
 @media(max-width:760px){.menu nav{grid-template-columns:minmax(0,1fr)}}
 .soc{display:flex;gap:4px;margin-left:-10px}
 .soc a{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
@@ -357,7 +357,7 @@ const menu=`<div class="menu${O?' open':''}" id="menu" role="dialog" aria-modal=
 <nav aria-label="Silk Stage"><a class="chip home" href="#"${R?'':' aria-current="page"'}>${w.home}</a>
 <div class="mg"><span class="cap" lang="en">Silk Stage</span>${ML('repertoire',w.shows)}${ML('afisha',w.ev)}${ML('about',w.about)}${ML('history',w.hist)}${ML('awards',w.aw)}${ML('team',w.team)}${E||S.photos.length?ML('photos',w.gal):''}</div>
 <div class="mg"><span class="cap">${w.inf}</span>${ML('press',w.press)}${ML('partners',w.part)}${S.dir?ML('theatres',w.dir):''}${ML('contact',w.con)}</div></nav>
-<div class="ft2"><div class="soc">${soc}</div>${lang}</div></div>`;
+<div class="ft2"><div class="soc">${soc}</div></div></div>`;
 const foot=`<footer class="ft"><div>${logo.replace('class="logo"','class="logo" aria-label="Silk Stage"')}${E?`<div style="margin-top:10px;font-size:15px">${T('sub','p','mute')}</div>`:`<p class="mute" style="margin-top:10px;font-size:15px">${esc(any('sub'))}</p>`}<div class="soc">${soc}</div></div>
 <div class="ln">${S.dir?`<a href="#theatres">${w.dir}</a>`:''}</div>
 <small><span>© 2025–${new Date().getFullYear()} Silk Stage</span>${E?T('address','span'):`<span>${esc(any('address'))}</span>`}</small></footer>`;
