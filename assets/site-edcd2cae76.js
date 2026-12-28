@@ -1,7 +1,7 @@
 (()=>{
 const $=i=>document.getElementById(i),b=document.body,app=$('app');
 // ескі #сілтемелер жаңа беттерге апарады
-const old=location.hash.slice(1),R=["repertoire","afisha","about","history","awards","team","press","partners","theatres","contact","she-is-aiel","zuleikha"],A={shows:'repertoire',events:'afisha'};
+const old=location.hash.slice(1),R=["repertoire","afisha","about","history","awards","team","archive","press","partners","theatres","contact","she-is-aiel","zuleikha"],A={shows:'repertoire',events:'afisha'};
 if(/^\/((ru|en|tr)\/)?$/.test(location.pathname)&&old){const t=A[old]||old;if(R.includes(t)){location.replace(location.pathname+t+'/');return}}
 const edge=()=>b.classList.toggle('down',scrollY>8);addEventListener('scroll',edge,{passive:true});edge();
 let O=false;const m=$('menu'),mn=$('main'),op=document.querySelector('[data-menu="1"]');
@@ -22,4 +22,9 @@ document.addEventListener('click',e=>{
  const tm=c('[data-tm]');if(tm){document.querySelectorAll('[data-tm]').forEach(x=>{const on=x===tm;x.setAttribute('aria-expanded',on);$('tm-'+x.dataset.tm).hidden=!on});return}
  const cr=c('[data-cr]');if(cr){const t=cr.closest('.cr').querySelector('.ct'),k=t.children,n=Math.max(0,Math.min(k.length-1,at(t)+ +cr.dataset.cr));t.scrollTo({left:k[n].offsetLeft-k[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 });
+// Мұрағат картасы: тізім мен карта бірге жанады
+let pin=null;const lit=i=>{const s=document.querySelector('.mapv');if(!s)return;s.classList.toggle('hl',i!=null);document.querySelectorAll('.arc [data-c]').forEach(x=>x.classList.toggle('on',x.dataset.c===i))};
+document.addEventListener('pointerover',e=>{if(e.pointerType!='mouse'||!document.querySelector('.mapv'))return;lit(e.target.closest?.('.arc [data-c]')?.dataset.c??pin)});
+document.addEventListener('click',e=>{if(!document.querySelector('.mapv.an'))return;if(e.target.closest('[data-rp]')){pin=null;lit(null);const s=document.querySelector('.mapv');s.replaceWith(s.cloneNode(true));return}
+ const c=e.target.closest('.arc [data-c]')?.dataset.c;pin=c==null||c===pin?null:c;lit(pin);document.querySelectorAll('.tc').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===pin))});
 })();
