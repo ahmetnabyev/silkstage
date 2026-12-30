@@ -296,7 +296,7 @@ details[open]>summary{color:var(--mute)}
 
 /* home: upcoming shows */
 [hidden]{display:none!important}
-.hero .evb{gap:16px;max-width:20em}.hero .evb .cap{margin-bottom:0}
+.hero .evb{gap:22px;max-width:20em}.hero .evb .cap{margin-bottom:0}
 .he{display:grid;gap:4px;justify-items:end}.he .f{font-size:clamp(30px,2.9vw,42px);line-height:1.05}.he .dt{font-size:17px}
 .he .pill{margin-top:8px;color:#fff}.he .pill:hover{color:var(--ink)}.hero .evb p{margin-top:4px;text-wrap:balance}
 .ev .ect{margin-top:4px}
